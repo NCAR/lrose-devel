@@ -44,8 +44,8 @@ endif
 ###############################################
 # Set the build environment - LINUX
 
-setenv LANG C
-#setenv LANG en_US.utf8
+setenv LANG C.UTF-8
+setenv LC_ALL C.UTF-8
 
 set path = ($path /usr/bin)
 setenv HOST_OS LINUX_LROSE
@@ -56,12 +56,8 @@ if ($status == 0) then
   setenv HOST_OS LINUX_QT5
 endif
 
-setenv LROSE_INSTALL_DIR $HOME/lrose
+setenv LROSE_INSTALL_DIR $HOME/lrose-debug
 setenv LROSE_CORE_DIR $HOME/git/lrose-core
-
-#setenv HOST_OS LINUX_64_CIDD32
-#setenv LROSE_INSTALL_DIR $HOME/cidd
-#setenv LROSE_CORE_DIR $HOME/git/lrose-core
 
 # testing MAMBA_FORGE
 
@@ -90,7 +86,7 @@ setenv FC gfortran
 
 # --- LD library path --
 
-setenv LD_LIBRARY_PATH $LROSE_INSTALL_DIR/lib
+# setenv LD_LIBRARY_PATH $LROSE_INSTALL_DIR/lib
 
 # --- NCAR GRAPHICS ---
 
@@ -167,13 +163,17 @@ setenv GRIB_CACHE /scr/eldora1/HSRL_data/GFS_cache
 
 set path = (.)
 
-if ( -d $LROSE_INSTALL_DIR/bin ) then
-  set path = ($path $LROSE_INSTALL_DIR/bin)
-endif
-
 if ( -d $HOME/lrose/bin ) then
   set path = ($path $HOME/lrose/bin)
 endif
+
+if ( -d $HOME/lrose-debug/bin ) then
+  set path = ($path $HOME/lrose-debug/bin)
+endif
+
+#if ( -d $LROSE_INSTALL_DIR/bin ) then
+#  set path = ($path $LROSE_INSTALL_DIR/bin)
+#endif
 
 if ( -d $PROJ_DIR ) then
   foreach dir ($PROJ_DIR/*)
