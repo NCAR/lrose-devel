@@ -86,6 +86,7 @@ setenv FC gfortran
 
 # --- LD library path --
 
+# setenv LD_LIBRARY_PATH $LROSE_INSTALL_DIR/lib
 unsetenv LD_LIBRARY_PATH
 
 # --- NCAR GRAPHICS ---
