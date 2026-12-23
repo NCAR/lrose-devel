@@ -86,7 +86,7 @@ setenv FC gfortran
 
 # --- LD library path --
 
-# setenv LD_LIBRARY_PATH $LROSE_INSTALL_DIR/lib
+unsetenv LD_LIBRARY_PATH
 
 # --- NCAR GRAPHICS ---
 
@@ -170,10 +170,6 @@ endif
 if ( -d $HOME/lrose-debug/bin ) then
   set path = ($path $HOME/lrose-debug/bin)
 endif
-
-#if ( -d $LROSE_INSTALL_DIR/bin ) then
-#  set path = ($path $LROSE_INSTALL_DIR/bin)
-#endif
 
 if ( -d $PROJ_DIR ) then
   foreach dir ($PROJ_DIR/*)
