@@ -44,8 +44,8 @@ endif
 ###############################################
 # Set the build environment - LINUX
 
-setenv LANG C
-#setenv LANG en_US.utf8
+setenv LANG C.UTF-8
+setenv LC_ALL C.UTF-8
 
 set path = ($path /usr/bin)
 setenv HOST_OS LINUX_LROSE
